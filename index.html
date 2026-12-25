@@ -17,10 +17,34 @@
       --primary-hover: #166534;
       --bg: #f8fafc;
       --card: #ffffff;
+      --sub-bg: #fafafa;
       --text: #0f172a;
+      --text-secondary: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
       --accent-bg: #f0fdf4;
+      --accent-border: #bbf7d0;
+      --hover-bg: #f1f5f9;
+      --mark-bg: #fef08a;
+      --mark-text: #0f172a;
+      --star: #eab308;
+      --font-scale: 1;
+    }
+    body.dark {
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --sub-bg: #0f172a;
+      --text: #f1f5f9;
+      --text-secondary: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent-bg: #052e16;
+      --accent-border: #166534;
+      --hover-bg: #334155;
+      --mark-bg: #854d0e;
+      --mark-text: #fef9c3;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -29,41 +53,107 @@
       color: var(--text);
       line-height: 1.6;
       padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, color 0.2s;
     }
     .container {
       max-width: 860px;
+      width: 100%;
       margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
+    main { flex: 1; }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tool-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tool-btn:hover { background: var(--hover-bg); }
+
     header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     header h1 {
       font-size: 1.5rem;
       color: var(--primary);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     header p {
       font-size: 0.9rem;
       color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.5;
     }
     .status-badge {
       display: inline-block;
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 0.78rem;
       padding: 3px 10px;
       border-radius: 999px;
       background: var(--accent-bg);
       color: var(--primary);
-      border: 1px solid #bbf7d0;
+      border: 1px solid var(--accent-border);
     }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
     .row {
       display: flex;
@@ -73,7 +163,7 @@
     }
     .input-group {
       flex: 1;
-      min-width: 160px;
+      min-width: 150px;
     }
     label {
       display: block;
@@ -88,7 +178,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 16px;
-      background: #fff;
+      background: var(--sub-bg);
       color: var(--text);
     }
     input:focus, select:focus {
@@ -111,22 +201,31 @@
     }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-outline {
-      background: #fff;
+      background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-outline.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .btn-outline:hover { background: var(--hover-bg); }
+    .btn-star {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      font-size: 1.05rem;
+      line-height: 1;
     }
+    .btn-star.saved {
+      color: var(--star);
+      border-color: var(--star);
+    }
+
     .divider {
       text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
       margin: 12px 0;
     }
+
     .result-header {
       display: flex;
       flex-wrap: wrap;
@@ -138,12 +237,8 @@
       margin-bottom: 16px;
     }
     .surah-title {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 700;
-    }
-    .translator-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
     }
     .script-toggle {
       display: inline-flex;
@@ -153,9 +248,9 @@
     }
     .script-toggle button {
       border-radius: 0;
-      padding: 7px 14px;
-      font-size: 0.85rem;
-      background: #fff;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      background: var(--card);
       color: var(--text);
     }
     .script-toggle button.active {
@@ -167,31 +262,140 @@
       direction: rtl;
       text-align: right;
       font-family: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
-      font-size: 1.85rem;
+      font-size: calc(1.85rem * var(--font-scale));
       line-height: 2.3;
-      color: #0f172a;
+      color: var(--text);
       margin-bottom: 16px;
-      padding: 12px;
-      background: #fafafa;
+      padding: 14px;
+      background: var(--sub-bg);
       border-radius: 10px;
+      border: 1px solid var(--border);
     }
     .uzbek-text {
-      font-size: 1.05rem;
+      font-size: calc(1.05rem * var(--font-scale));
       line-height: 1.75;
-      color: #1e293b;
-      margin-bottom: 18px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
     }
     .ayah-num {
       color: var(--primary);
       font-weight: 700;
       margin: 0 4px;
     }
+
+    /* Copy section */
+    .copy-section {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .format-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .format-row label {
+      margin: 0;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .format-row select {
+      width: auto;
+      flex: 1;
+      min-width: 190px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+    }
     .copy-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 12px;
+    }
+
+    /* Search results & Bookmarks lists */
+    .list-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 10px 0 8px;
+    }
+    .search-list, .bookmark-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+    .list-item {
+      background: var(--sub-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .list-item:hover {
+      border-color: var(--primary);
+      background: var(--hover-bg);
+    }
+    .list-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .list-item-ref {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+    .list-item-ar {
+      white-space: pre-line;
+      direction: rtl;
+      text-align: right;
+      font-family: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
+      font-size: 1.25rem;
+      line-height: 1.9;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .list-item-uz {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .del-btn {
+      background: transparent;
+      color: #ef4444;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+    }
+    .del-btn:hover { background: #fee2e2; }
+    body.dark .del-btn:hover { background: #450a0a; }
+    mark {
+      background: var(--mark-bg);
+      color: var(--mark-text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 20px 10px;
+    }
+
+    footer.credit {
+      margin-top: 20px;
+      padding: 14px 8px 6px;
       border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
     }
     .install { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border-color: var(--primary); }
     .install[hidden] { display: none; }
@@ -212,6 +416,7 @@
       transition: opacity 0.25s;
       z-index: 1000;
     }
+    body.dark .toast { background: #22c55e; color: #052e16; font-weight: 600; }
     .toast.show { opacity: 1; }
     .error-msg {
       color: #b91c1c;
@@ -221,79 +426,134 @@
       border-radius: 10px;
       font-size: 0.92rem;
     }
+    body.dark .error-msg {
+      color: #fecaca;
+      background: #450a0a;
+      border-color: #7f1d1d;
+    }
+
     @media (max-width: 600px) {
-      .arabic-text { font-size: 1.55rem; }
+      .arabic-text { font-size: calc(1.55rem * var(--font-scale)); }
       .copy-bar button { flex: 1 1 100%; }
+      .tab-btn { font-size: 0.8rem; padding: 8px 6px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="top-bar">
+      <button class="tool-btn" id="btnFontDec" title="Shriftni kichraytirish">A-</button>
+      <button class="tool-btn" id="btnFontInc" title="Shriftni kattalashtirish">A+</button>
+      <button class="tool-btn" id="btnTheme" title="Tungi / Kunduzgi rejim">🌙 Tungi</button>
+    </div>
+
     <header>
       <h1 id="appTitle">Qur'on Oyatlarini Qidirish</h1>
-      <p id="appSubtitle">Arabcha matn va Shayx Muhammad Sodiq Muhammad Yusuf tarjimasi</p>
+      <p id="appSubtitle">Qur'oni Karim ma'nolari tarjimasi Shayx Muhammad Sodiq Muhammad Yusuf rahimahullohning «Tafsiri Hilol» kitoblari asosida tuzilgan</p>
       <div id="dbStatus" class="status-badge">Baza tekshirilmoqda...</div>
     </header>
 
-    <div class="card install" id="install" hidden>
+    <main>
+      <div class="card install" id="install" hidden>
       <div><strong>Telefonga o'rnating</strong><p id="installMsg">O'rnatilgach, internetsiz ham ishlaydi.</p><p id="installHelp" hidden></p></div>
       <button class="btn-primary" id="btnInstall">O'rnatish</button>
     </div>
 
-    <div class="card">
-      <div class="row">
-        <div class="input-group">
-          <label for="quickInput" id="lblQuick">Tezkor qidiruv (masalan: 2:255 yoki 1:1-7)</label>
-          <input type="text" id="quickInput" placeholder="2:255" />
-        </div>
-        <button class="btn-primary" id="btnQuick" style="margin-top: 20px;">Qidirish</button>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tabAyah">Oyat raqami</button>
+        <button class="tab-btn" data-tab="tabWord">So'z bo'yicha</button>
+        <button class="tab-btn" data-tab="tabBookmarks">Sevimlilar ★ (<span id="bmCount">0</span>)</button>
       </div>
 
-      <div class="divider">— yoki ro'yxatdan tanlang —</div>
-
-      <div class="row">
-        <div class="input-group" style="flex: 2;">
-          <label for="surahSelect" id="lblSurah">Sura</label>
-          <select id="surahSelect"></select>
-        </div>
-        <div class="input-group">
-          <label for="ayahFrom" id="lblFrom">Oyatdan</label>
-          <input type="number" id="ayahFrom" min="1" value="1" />
-        </div>
-        <div class="input-group">
-          <label for="ayahTo" id="lblTo">Oyatgacha</label>
-          <input type="number" id="ayahTo" min="1" value="1" />
-        </div>
-        <button class="btn-primary" id="btnSelectSearch" style="margin-top: 20px;">Ko'rsatish</button>
-      </div>
-    </div>
-
-    <div class="card" id="resultCard" style="display: none;">
-      <div class="result-header">
-        <div>
-          <div class="surah-title" id="resTitle"></div>
-          <div class="translator-sub" id="resSub">Shayx Muhammad Sodiq Muhammad Yusuf tarjimasi</div>
-        </div>
-        <div class="row" style="gap: 6px;">
-          <div class="script-toggle">
-            <button id="btnLatin" class="active">Lotin</button>
-            <button id="btnCyrillic">Кирилл</button>
+      <!-- TAB 1: OYAT RAQAMI -->
+      <div class="card tab-panel active" id="tabAyah">
+        <div class="row">
+          <div class="input-group">
+            <label for="quickInput">Tezkor qidiruv (masalan: 2:255 yoki 1:1-7)</label>
+            <input type="text" id="quickInput" placeholder="2:255" />
           </div>
-          <button class="btn-outline" id="btnPrev" title="Oldingi oyat">&lt;</button>
-          <button class="btn-outline" id="btnNext" title="Keyingi oyat">&gt;</button>
+          <button class="btn-primary" id="btnQuick" style="margin-top: 20px;">Qidirish</button>
+        </div>
+
+        <div class="divider">— yoki ro'yxatdan tanlang —</div>
+
+        <div class="row">
+          <div class="input-group" style="flex: 2;">
+            <label for="surahSelect">Sura</label>
+            <select id="surahSelect"></select>
+          </div>
+          <div class="input-group">
+            <label for="ayahFrom">Oyatdan</label>
+            <input type="number" id="ayahFrom" min="1" value="1" />
+          </div>
+          <div class="input-group">
+            <label for="ayahTo">Oyatgacha</label>
+            <input type="number" id="ayahTo" min="1" value="1" />
+          </div>
+          <button class="btn-primary" id="btnSelectSearch" style="margin-top: 20px;">Ko'rsatish</button>
         </div>
       </div>
 
-      <div id="errorBox" class="error-msg" style="display: none;"></div>
-      <div id="arabicBox" class="arabic-text"></div>
-      <div id="uzbekBox" class="uzbek-text"></div>
-
-      <div class="copy-bar">
-        <button class="btn-primary" id="copyAll">Hammasini nusxalash</button>
-        <button class="btn-outline" id="copyAr">Faqat arabcha</button>
-        <button class="btn-outline" id="copyUz">Faqat o'zbekcha</button>
+      <!-- TAB 2: SO'Z BO'YICHA QIDIRUV -->
+      <div class="card tab-panel" id="tabWord">
+        <div class="row">
+          <div class="input-group">
+            <label for="wordInput">O'zbekcha (Lotin/Кирилл) yoki Arabcha so'z kiriting</label>
+            <input type="text" id="wordInput" placeholder="Masalan: sabr, рўза, ilm, صبر, رمضان..." />
+          </div>
+          <button class="btn-primary" id="btnWordSearch" style="margin-top: 20px;">Izlash</button>
+        </div>
+        <div id="wordMeta" class="list-meta"></div>
+        <div id="wordResults" class="search-list"></div>
+        <button class="btn-outline" id="btnWordMore" style="display: none; width: 100%; margin-top: 10px;">Yana ko'rsatish</button>
       </div>
-    </div>
+
+      <!-- TAB 3: SEVIMLILAR / XATCHO'P -->
+      <div class="card tab-panel" id="tabBookmarks">
+        <div id="bookmarkList" class="bookmark-list"></div>
+      </div>
+
+      <!-- NATIJA OYNASI -->
+      <div class="card" id="resultCard" style="display: none;">
+        <div class="result-header">
+          <div class="surah-title" id="resTitle"></div>
+          <div class="row" style="gap: 6px;">
+            <button class="btn-star" id="btnBookmark" title="Sevimlilarga qo'shish">☆</button>
+            <div class="script-toggle">
+              <button id="btnLatin" class="active">Lotin</button>
+              <button id="btnCyrillic">Кирилл</button>
+            </div>
+            <button class="btn-outline" id="btnPrev" title="Oldingi oyat">&lt;</button>
+            <button class="btn-outline" id="btnNext" title="Keyingi oyat">&gt;</button>
+          </div>
+        </div>
+
+        <div id="errorBox" class="error-msg" style="display: none;"></div>
+        <div id="arabicBox" class="arabic-text"></div>
+        <div id="uzbekBox" class="uzbek-text"></div>
+
+        <div class="copy-section">
+          <div class="format-row">
+            <label for="copyFormat">Nusxalash formati:</label>
+            <select id="copyFormat">
+              <option value="standard">Standart (Matn + manba)</option>
+              <option value="quote">Maqola / Iqtibos («Matn» (Manba))</option>
+              <option value="telegram">Telegram / Bezakli (📖 Manba + matn)</option>
+              <option value="plain">Faqat matn (manbasiz)</option>
+            </select>
+          </div>
+          <div class="copy-bar">
+            <button class="btn-primary" id="copyAll">Hammasini nusxalash</button>
+            <button class="btn-outline" id="copyAr">Faqat arabcha</button>
+            <button class="btn-outline" id="copyUz">Faqat o'zbekcha</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="credit">
+      O'zbekiston musulmonlari idorasi qoshidagi «Xadichai Kubro» ayol-qizlar o'rta maxsus islom ta'lim muassasasi o'qituvchisi Azizova F.
+    </footer>
   </div>
 
   <div id="toast" class="toast">Nusxalandi!</div>
@@ -327,16 +587,24 @@
 
     const state = {
       script: localStorage.getItem('quron_script') || 'latin',
+      theme: localStorage.getItem('quron_theme') || 'light',
+      fontScale: parseFloat(localStorage.getItem('quron_font_scale') || '1'),
+      copyFormat: localStorage.getItem('quron_copy_format') || 'standard',
+      bookmarks: JSON.parse(localStorage.getItem('quron_bookmarks') || '[]'),
       surah: 2,
       from: 255,
       to: 255,
       ayahs: [],
       localAr: null,
-      localUz: null
+      localUz: null,
+      searchMatches: [],
+      searchShown: 0,
+      lastQuery: ''
     };
 
     const $ = (id) => document.getElementById(id);
 
+    // --- SCRIPT CONVERTERS ---
     function cyrillicToLatin(text) {
       if (!text) return '';
       const map = {
@@ -403,9 +671,77 @@
       return hasCyrillic ? text : latinToCyrillic(text);
     }
 
+    // --- SEARCH NORMALIZERS ---
+    function normalizeArabic(text) {
+      if (!text) return '';
+      return text
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0610-\u061A]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .trim();
+    }
+
+    function arabicForms(text) {
+      const full = text
+        .replace(/و\u0670/g, 'ا').replace(/\u0670/g, 'ا').replace(/[\u06E6\u06E7]/g, 'ي');
+      return normalizeArabic(text) + '\n' + normalizeArabic(full);
+    }
+
+    function normalizeUzbek(text) {
+      if (!text) return '';
+      const lat = /[А-Яа-яЎўҚқҒғҲҳ]/.test(text) ? cyrillicToLatin(text) : text;
+      return lat
+        .toLowerCase()
+        .replace(/[‘’`ʻʼ]/g, "'")
+        .replace(/s'h/g, 'sh')
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
+    }
+
+    function highlightUzbek(text, query) {
+      const q = formatText(query).trim().replace(/[‘’`ʻʼ]/g, "'");
+      if (!q) return escapeHtml(text);
+      const pattern = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/s'?h/gi, "s'?h");
+      return text.split(new RegExp('(' + pattern + ')', 'gi'))
+        .map((part, i) => i % 2 ? '<mark>' + escapeHtml(part) + '</mark>' : escapeHtml(part)).join('');
+    }
+
     function toArabicDigits(num) {
       return String(num).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
     }
+
+    // --- THEME & FONT ---
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.body.classList.toggle('dark', isDark);
+      $('btnTheme').textContent = isDark ? '☀️ Kunduzgi' : '🌙 Tungi';
+      localStorage.setItem('quron_theme', state.theme);
+    }
+
+    function applyFontScale() {
+      state.fontScale = Math.max(0.8, Math.min(1.5, Math.round(state.fontScale * 10) / 10));
+      document.documentElement.style.setProperty('--font-scale', state.fontScale);
+      localStorage.setItem('quron_font_scale', state.fontScale);
+    }
+
+    // --- TABS ---
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        $(btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'tabBookmarks') renderBookmarks();
+      };
+    });
 
     function populateSurahs() {
       const sel = $('surahSelect');
@@ -419,6 +755,7 @@
       sel.value = state.surah;
     }
 
+    // --- DATABASE LOADING ---
     async function loadLocalDB() {
       try {
         const [arRes, uzRes] = await Promise.all([
@@ -431,12 +768,33 @@
           state.localAr = arJson.data ? arJson.data.surahs : arJson.surahs;
           state.localUz = uzJson.data ? uzJson.data.surahs : uzJson.surahs;
           $('dbStatus').textContent = 'Oflayn baza ulangan (Internetsiz ishlaydi)';
-          return;
+          return true;
         }
       } catch (e) {}
       $('dbStatus').textContent = 'Onlayn rejim (API orqali)';
+      return false;
     }
 
+    async function ensureFullDBForSearch() {
+      if (state.localAr && state.localUz) return true;
+      $('wordMeta').textContent = "To'liq baza internetdan yuklanmoqda (bir necha soniya)...";
+      try {
+        const [arRes, uzRes] = await Promise.all([
+          fetch('https://api.alquran.cloud/v1/quran/quran-uthmani'),
+          fetch('https://api.alquran.cloud/v1/quran/uz.sodik')
+        ]);
+        const arJson = await arRes.json();
+        const uzJson = await uzRes.json();
+        state.localAr = arJson.data.surahs;
+        state.localUz = uzJson.data.surahs;
+        return true;
+      } catch (e) {
+        $('wordMeta').textContent = "So'z bo'yicha qidirish uchun internet yoki oflayn JSON fayllar kerak.";
+        return false;
+      }
+    }
+
+    // --- FETCH & RENDER AYAHS ---
     async function fetchAyahs(surahNum, from, to) {
       const meta = SURAHS[surahNum - 1];
       if (!meta) return showError('Bunday sura mavjud emas (1–114).');
@@ -500,13 +858,25 @@
       $('uzbekBox').textContent = '';
     }
 
+    function getCurrentKey() {
+      return `${state.surah}:${state.from}-${state.to}`;
+    }
+
+    function updateBookmarkBtn() {
+      const saved = state.bookmarks.some((b) => b.key === getCurrentKey());
+      const btn = $('btnBookmark');
+      btn.classList.toggle('saved', saved);
+      btn.textContent = saved ? '★' : '☆';
+      btn.title = saved ? "Sevimlilardan o'chirish" : "Sevimlilarga qo'shish";
+      $('bmCount').textContent = state.bookmarks.length;
+    }
+
     function renderResult() {
       const meta = SURAHS[state.surah - 1];
       const rangeStr = state.from === state.to
         ? `${state.from}-oyat`
         : `${state.from}–${state.to}-oyatlar`;
       $('resTitle').textContent = formatText(`${meta[1]} surasi, ${rangeStr}`);
-      $('resSub').textContent = formatText('Shayx Muhammad Sodiq Muhammad Yusuf tarjimasi');
 
       $('arabicBox').innerHTML = state.ayahs
         .map((a) => `${a.ar} <span class="ayah-num">﴿${toArabicDigits(a.num)}﴾</span>`)
@@ -515,8 +885,160 @@
       $('uzbekBox').innerHTML = state.ayahs
         .map((a) => `<span class="ayah-num">${a.num}.</span> ${formatText(a.uz)}`)
         .join('<br><br>');
+
+      updateBookmarkBtn();
     }
 
+    // --- WORD SEARCH (ARABIC + UZBEK LATIN/CYRILLIC) ---
+    async function runWordSearch() {
+      const raw = $('wordInput').value.trim();
+      if (raw.length < 2) {
+        $('wordMeta').textContent = "Kamida 2 ta harf kiriting.";
+        $('wordResults').innerHTML = '';
+        $('btnWordMore').style.display = 'none';
+        return;
+      }
+
+      const ok = await ensureFullDBForSearch();
+      if (!ok) return;
+
+      const isArabic = /[\u0600-\u06FF]/.test(raw);
+      const qNorm = isArabic ? normalizeArabic(raw) : normalizeUzbek(raw);
+      const matches = [];
+
+      for (let s = 0; s < state.localAr.length; s++) {
+        const arAyahs = state.localAr[s].ayahs;
+        const uzAyahs = state.localUz[s].ayahs;
+        for (let a = 0; a < arAyahs.length; a++) {
+          const target = isArabic
+            ? (arAyahs[a].norm || (arAyahs[a].norm = arabicForms(arAyahs[a].text)))
+            : (uzAyahs[a].norm || (uzAyahs[a].norm = normalizeUzbek(uzAyahs[a].text)));
+          if (target.includes(qNorm)) {
+            matches.push({
+              surah: s + 1,
+              ayah: arAyahs[a].numberInSurah,
+              ar: arAyahs[a].text,
+              uz: uzAyahs[a].text
+            });
+          }
+        }
+      }
+
+      state.searchMatches = matches;
+      state.searchShown = 0;
+      state.lastQuery = raw;
+      $('wordResults').innerHTML = '';
+
+      if (matches.length === 0) {
+        $('wordMeta').textContent = `"${raw}" bo'yicha hech qanday oyat topilmadi.`;
+        $('btnWordMore').style.display = 'none';
+        return;
+      }
+
+      $('wordMeta').textContent = `"${raw}" bo'yicha ${matches.length} ta oyat topildi:`;
+      renderMoreSearchResults();
+    }
+
+    function renderMoreSearchResults() {
+      const container = $('wordResults');
+      const isArabic = /[\u0600-\u06FF]/.test(state.lastQuery);
+      const batch = state.searchMatches.slice(state.searchShown, state.searchShown + 30);
+
+      batch.forEach((m) => {
+        const meta = SURAHS[m.surah - 1];
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        const uzFormatted = formatText(m.uz);
+        const uzHtml = isArabic ? escapeHtml(uzFormatted) : highlightUzbek(uzFormatted, state.lastQuery);
+
+        div.innerHTML = `
+          <div class="list-item-head">
+            <span class="list-item-ref">${formatText(meta[1])} surasi, ${m.ayah}-oyat</span>
+          </div>
+          <div class="list-item-ar">${m.ar} ﴿${toArabicDigits(m.ayah)}﴾</div>
+          <div class="list-item-uz">${uzHtml}</div>
+        `;
+        div.onclick = () => {
+          fetchAyahs(m.surah, m.ayah, m.ayah);
+          $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        container.appendChild(div);
+      });
+
+      state.searchShown += batch.length;
+      const remaining = state.searchMatches.length - state.searchShown;
+      if (remaining > 0) {
+        $('btnWordMore').style.display = 'block';
+        $('btnWordMore').textContent = `Yana ko'rsatish (qoldi: ${remaining} ta)`;
+      } else {
+        $('btnWordMore').style.display = 'none';
+      }
+    }
+
+    // --- BOOKMARKS ---
+    function toggleBookmark() {
+      if (!state.ayahs.length) return;
+      const key = getCurrentKey();
+      const idx = state.bookmarks.findIndex((b) => b.key === key);
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast("Sevimlilardan o'chirildi");
+      } else {
+        const snippet = state.ayahs[0].uz.slice(0, 120);
+        state.bookmarks.unshift({
+          key,
+          surah: state.surah,
+          from: state.from,
+          to: state.to,
+          ar: state.ayahs[0].ar,
+          uz: snippet
+        });
+        showToast("Sevimlilarga saqlandi ★");
+      }
+      localStorage.setItem('quron_bookmarks', JSON.stringify(state.bookmarks));
+      updateBookmarkBtn();
+      renderBookmarks();
+    }
+
+    function renderBookmarks() {
+      const box = $('bookmarkList');
+      $('bmCount').textContent = state.bookmarks.length;
+      if (!state.bookmarks.length) {
+        box.innerHTML = '<div class="empty-state">Hozircha saqlangan oyatlar yo\'q. Oyat ustidagi ☆ tugmasini bosib saqlab qo\'ying.</div>';
+        return;
+      }
+      box.innerHTML = '';
+      state.bookmarks.forEach((b, index) => {
+        const meta = SURAHS[b.surah - 1];
+        const rangeStr = b.from === b.to ? `${b.from}-oyat` : `${b.from}–${b.to}-oyatlar`;
+        const div = document.createElement('div');
+        div.className = 'list-item';
+        div.innerHTML = `
+          <div class="list-item-head">
+            <span class="list-item-ref">★ ${formatText(meta[1])} surasi, ${rangeStr}</span>
+            <button class="del-btn" data-idx="${index}">O'chirish</button>
+          </div>
+          <div class="list-item-ar">${b.ar}</div>
+          <div class="list-item-uz">${escapeHtml(formatText(b.uz))}...</div>
+        `;
+        div.onclick = (e) => {
+          if (e.target.classList.contains('del-btn')) return;
+          fetchAyahs(b.surah, b.from, b.to);
+          $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        div.querySelector('.del-btn').onclick = (e) => {
+          e.stopPropagation();
+          state.bookmarks.splice(index, 1);
+          localStorage.setItem('quron_bookmarks', JSON.stringify(state.bookmarks));
+          updateBookmarkBtn();
+          renderBookmarks();
+          showToast("O'chirildi");
+        };
+        box.appendChild(div);
+      });
+    }
+
+    // --- COPY WITH FORMAT ---
     function showToast(msg) {
       const t = $('toast');
       t.textContent = formatText(msg);
@@ -539,6 +1061,34 @@
       }
     }
 
+    function buildFormattedCopy(mode) {
+      const ar = state.ayahs.map((a) => `${a.ar} ﴿${toArabicDigits(a.num)}﴾`).join(' ');
+      const uzPlain = state.ayahs.length === 1
+        ? formatText(state.ayahs[0].uz)
+        : state.ayahs.map((a) => `${a.num}. ${formatText(a.uz)}`).join('\n');
+      const title = $('resTitle').textContent;
+      const fmt = state.copyFormat;
+
+      if (mode === 'ar') {
+        if (fmt === 'plain') return ar;
+        if (fmt === 'telegram') return `📖 ${title}\n\n${ar}`;
+        return `${ar}\n(${title})`;
+      }
+
+      if (mode === 'uz') {
+        if (fmt === 'plain') return uzPlain;
+        if (fmt === 'quote') return `«${uzPlain}» (${title})`;
+        if (fmt === 'telegram') return `📖 ${title}\n\n${uzPlain}`;
+        return `${uzPlain}\n\n(${title})`;
+      }
+
+      // mode === 'all'
+      if (fmt === 'plain') return `${ar}\n\n${uzPlain}`;
+      if (fmt === 'quote') return `${ar}\n\n«${uzPlain}» (${title})`;
+      if (fmt === 'telegram') return `📖 ${title}\n\n${ar}\n\n${uzPlain}`;
+      return `${ar}\n\n${uzPlain}\n\n(${title})`;
+    }
+
     function setScript(script) {
       state.script = script;
       localStorage.setItem('quron_script', script);
@@ -546,7 +1096,22 @@
       $('btnCyrillic').classList.toggle('active', script === 'cyrillic');
       populateSurahs();
       if (state.ayahs.length) renderResult();
+      if (state.searchMatches.length) {
+        const shown = state.searchShown;
+        state.searchShown = 0;
+        $('wordResults').innerHTML = '';
+        while (state.searchShown < shown) renderMoreSearchResults();
+      }
+      renderBookmarks();
     }
+
+    // --- EVENT LISTENERS ---
+    $('btnTheme').onclick = () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+    };
+    $('btnFontDec').onclick = () => { state.fontScale -= 0.1; applyFontScale(); };
+    $('btnFontInc').onclick = () => { state.fontScale += 0.1; applyFontScale(); };
 
     $('btnQuick').onclick = () => {
       const val = $('quickInput').value.trim();
@@ -568,6 +1133,14 @@
       $('ayahTo').value = 1;
       fetchAyahs(parseInt($('surahSelect').value), 1, 1);
     };
+
+    $('btnWordSearch').onclick = runWordSearch;
+    $('wordInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') runWordSearch();
+    });
+    $('btnWordMore').onclick = renderMoreSearchResults;
+
+    $('btnBookmark').onclick = toggleBookmark;
     $('btnLatin').onclick = () => setScript('latin');
     $('btnCyrillic').onclick = () => setScript('cyrillic');
     $('btnPrev').onclick = () => {
@@ -578,20 +1151,19 @@
       if (state.to < max) fetchAyahs(state.surah, state.to + 1, state.to + 1);
     };
 
-    $('copyAll').onclick = () => {
-      const ar = state.ayahs.map((a) => `${a.ar} ﴿${toArabicDigits(a.num)}﴾`).join(' ');
-      const uz = state.ayahs.map((a) => `${a.num}. ${formatText(a.uz)}`).join('\n');
-      const ref = `(${$('resTitle').textContent})`;
-      copyText(`${ar}\n\n${uz}\n\n${ref}`);
+    $('copyFormat').value = state.copyFormat;
+    $('copyFormat').onchange = (e) => {
+      state.copyFormat = e.target.value;
+      localStorage.setItem('quron_copy_format', state.copyFormat);
     };
-    $('copyAr').onclick = () => {
-      copyText(state.ayahs.map((a) => `${a.ar} ﴿${toArabicDigits(a.num)}﴾`).join(' '));
-    };
-    $('copyUz').onclick = () => {
-      copyText(state.ayahs.map((a) => `${a.num}. ${formatText(a.uz)}`).join('\n'));
-    };
+    $('copyAll').onclick = () => copyText(buildFormattedCopy('all'));
+    $('copyAr').onclick = () => copyText(buildFormattedCopy('ar'));
+    $('copyUz').onclick = () => copyText(buildFormattedCopy('uz'));
 
+    // --- INIT ---
     (async () => {
+      applyTheme();
+      applyFontScale();
       setScript(state.script);
       await loadLocalDB();
       fetchAyahs(2, 255, 255);

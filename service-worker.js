@@ -1,5 +1,5 @@
 /* Fayllar o'zgarsa, VERSION ni ham o'zgartiring: shunda telefonlar yangilanadi. */
-const VERSION = "c06509ea73";
+const VERSION = "61fc23502e";
 const CACHE = "quron-" + VERSION;
 const FILES = ["./","manifest.json","quran-ar.json","quran-uz.json","amiri.woff2","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(
