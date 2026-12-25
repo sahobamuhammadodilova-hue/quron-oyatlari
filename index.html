@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover" />
+  <title>Qur'on oyatlari</title>
+  <meta name="description" content="Qur'on oyatlari va o'zbekcha tarjimasi. Internetsiz ishlaydi." />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <meta name="apple-mobile-web-app-title" content="Qur'on" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#15803d" />
+  <style>
+    @font-face { font-family: 'Amiri'; src: url(amiri.woff2) format('woff2'); font-display: swap; }
+    :root {
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdf4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .status-badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--primary);
+      border: 1px solid #bbf7d0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .input-group {
+      flex: 1;
+      min-width: 160px;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-outline.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .divider {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 12px 0;
+    }
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .surah-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .translator-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .script-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .script-toggle button {
+      border-radius: 0;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .script-toggle button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .arabic-text {
+      white-space: pre-line;
+      direction: rtl;
+      text-align: right;
+      font-family: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
+      font-size: 1.85rem;
+      line-height: 2.3;
+      color: #0f172a;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: #fafafa;
+      border-radius: 10px;
+    }
+    .uzbek-text {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #1e293b;
+      margin-bottom: 18px;
+    }
+    .ayah-num {
+      color: var(--primary);
+      font-weight: 700;
+      margin: 0 4px;
+    }
+    .copy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .install { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border-color: var(--primary); }
+    .install[hidden] { display: none; }
+    .install > div { flex: 1 1 200px; }
+    .install p { font-size: 0.88rem; color: var(--muted); }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; }
+    .error-msg {
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    @media (max-width: 600px) {
+      .arabic-text { font-size: 1.55rem; }
+      .copy-bar button { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="appTitle">Qur'on Oyatlarini Qidirish</h1>
+      <p id="appSubtitle">Arabcha matn va Shayx Muhammad Sodiq Muhammad Yusuf tarjimasi</p>
+      <div id="dbStatus" class="status-badge">Baza tekshirilmoqda...</div>
+    </header>
+
+    <div class="card install" id="install" hidden>
+      <div><strong>Telefonga o'rnating</strong><p id="installMsg">O'rnatilgach, internetsiz ham ishlaydi.</p><p id="installHelp" hidden></p></div>
+      <button class="btn-primary" id="btnInstall">O'rnatish</button>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="input-group">
+          <label for="quickInput" id="lblQuick">Tezkor qidiruv (masalan: 2:255 yoki 1:1-7)</label>
+          <input type="text" id="quickInput" placeholder="2:255" />
+        </div>
+        <button class="btn-primary" id="btnQuick" style="margin-top: 20px;">Qidirish</button>
+      </div>
+
+      <div class="divider">— yoki ro'yxatdan tanlang —</div>
+
+      <div class="row">
+        <div class="input-group" style="flex: 2;">
+          <label for="surahSelect" id="lblSurah">Sura</label>
+          <select id="surahSelect"></select>
+        </div>
+        <div class="input-group">
+          <label for="ayahFrom" id="lblFrom">Oyatdan</label>
+          <input type="number" id="ayahFrom" min="1" value="1" />
+        </div>
+        <div class="input-group">
+          <label for="ayahTo" id="lblTo">Oyatgacha</label>
+          <input type="number" id="ayahTo" min="1" value="1" />
+        </div>
+        <button class="btn-primary" id="btnSelectSearch" style="margin-top: 20px;">Ko'rsatish</button>
+      </div>
+    </div>
+
+    <div class="card" id="resultCard" style="display: none;">
+      <div class="result-header">
+        <div>
+          <div class="surah-title" id="resTitle"></div>
+          <div class="translator-sub" id="resSub">Shayx Muhammad Sodiq Muhammad Yusuf tarjimasi</div>
+        </div>
+        <div class="row" style="gap: 6px;">
+          <div class="script-toggle">
+            <button id="btnLatin" class="active">Lotin</button>
+            <button id="btnCyrillic">Кирилл</button>
+          </div>
+          <button class="btn-outline" id="btnPrev" title="Oldingi oyat">&lt;</button>
+          <button class="btn-outline" id="btnNext" title="Keyingi oyat">&gt;</button>
+        </div>
+      </div>
+
+      <div id="errorBox" class="error-msg" style="display: none;"></div>
+      <div id="arabicBox" class="arabic-text"></div>
+      <div id="uzbekBox" class="uzbek-text"></div>
+
+      <div class="copy-bar">
+        <button class="btn-primary" id="copyAll">Hammasini nusxalash</button>
+        <button class="btn-outline" id="copyAr">Faqat arabcha</button>
+        <button class="btn-outline" id="copyUz">Faqat o'zbekcha</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Nusxalandi!</div>
+
+  <script>
+    const SURAHS = [
+      [1,"Fotiha",7],[2,"Baqara",286],[3,"Oli Imron",200],[4,"Niso",176],[5,"Moida",120],
+      [6,"An'om",165],[7,"A'rof",206],[8,"Anfol",75],[9,"Tavba",129],[10,"Yunus",109],
+      [11,"Hud",123],[12,"Yusuf",111],[13,"Ra'd",43],[14,"Ibrohim",52],[15,"Hijr",99],
+      [16,"Nahl",128],[17,"Isro",111],[18,"Kahf",110],[19,"Maryam",98],[20,"Toha",135],
+      [21,"Anbiyo",112],[22,"Haj",78],[23,"Mu'minun",118],[24,"Nur",64],[25,"Furqon",77],
+      [26,"Shuaro",227],[27,"Naml",93],[28,"Qasas",88],[29,"Ankabut",69],[30,"Rum",60],
+      [31,"Luqmon",34],[32,"Sajda",30],[33,"Ahzob",73],[34,"Saba'",54],[35,"Fotir",45],
+      [36,"Yosin",83],[37,"Soffat",182],[38,"Sod",88],[39,"Zumar",75],[40,"G'ofir",85],
+      [41,"Fussilat",54],[42,"Sho'ro",53],[43,"Zuxruf",89],[44,"Duxon",59],[45,"Josiya",37],
+      [46,"Ahqof",35],[47,"Muhammad",38],[48,"Fath",29],[49,"Hujurot",18],[50,"Qof",45],
+      [51,"Zoriyot",60],[52,"Tur",49],[53,"Najm",62],[54,"Qamar",55],[55,"Rahmon",78],
+      [56,"Voqea",96],[57,"Hadid",29],[58,"Mujodala",22],[59,"Hashr",24],[60,"Mumtahana",13],
+      [61,"Sof",14],[62,"Juma",11],[63,"Munofiqun",11],[64,"Tag'obun",18],[65,"Taloq",12],
+      [66,"Tahrim",12],[67,"Mulk",30],[68,"Qalam",52],[69,"Haaqqo",52],[70,"Maorij",44],
+      [71,"Nuh",28],[72,"Jin",28],[73,"Muzzammil",20],[74,"Muddassir",56],[75,"Qiyomat",40],
+      [76,"Inson",31],[77,"Mursalot",50],[78,"Naba'",40],[79,"Nazi'at",46],[80,"Abasa",42],
+      [81,"Takvir",29],[82,"Infitor",19],[83,"Mutoffifun",36],[84,"Inshiqoq",25],[85,"Buruj",22],
+      [86,"Toriq",17],[87,"A'lo",19],[88,"G'oshiya",26],[89,"Fajr",30],[90,"Balad",20],
+      [91,"Shams",15],[92,"Layl",21],[93,"Zuho",11],[94,"Sharh",8],[95,"Tiyn",8],
+      [96,"Alaq",19],[97,"Qadr",5],[98,"Bayyina",8],[99,"Zalzala",8],[100,"Odiyot",11],
+      [101,"Qori'a",11],[102,"Takosur",8],[103,"Asr",3],[104,"Humaza",9],[105,"Fil",5],
+      [106,"Quraysh",4],[107,"Mo'un",7],[108,"Kavsar",3],[109,"Kofirun",6],[110,"Nasr",3],
+      [111,"Masad",5],[112,"Ixlos",4],[113,"Falaq",5],[114,"Nos",6]
+    ];
+
+    const state = {
+      script: localStorage.getItem('quron_script') || 'latin',
+      surah: 2,
+      from: 255,
+      to: 255,
+      ayahs: [],
+      localAr: null,
+      localUz: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function cyrillicToLatin(text) {
+      if (!text) return '';
+      const map = {
+        'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Ё':'Yo','Ж':'J','З':'Z','И':'I','Й':'Y',
+        'К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R','С':'S','Т':'T','У':'U',
+        'Ф':'F','Х':'X','Ц':'Ts','Ч':'Ch','Ш':'Sh','Ъ':"'",'Ь':'','Э':'E','Ю':'Yu','Я':'Ya',
+        'Ў':"O'",'Қ':'Q','Ғ':"G'",'Ҳ':'H',
+        'а':'a','б':'b','в':'v','г':'g','д':'d','ё':'yo','ж':'j','з':'z','и':'i','й':'y',
+        'к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u',
+        'ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh','ъ':"'",'ь':'','э':'e','ю':'yu','я':'ya',
+        'ў':"o'",'қ':'q','ғ':"g'",'ҳ':'h'
+      };
+      let res = '';
+      text = text.replace(/([Сс])(?=[Ҳҳ])/g, "$1'");
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === 'Е' || ch === 'е') {
+          const prev = i > 0 ? text[i - 1] : '';
+          const isStart = i === 0 || !/[А-Яа-яЎўҚқҒғҲҳЁё]/.test(prev) || /[аоуиэеўёюяАОУИЭЕЎЁЮЯ]/.test(prev);
+          res += isStart ? (ch === 'Е' ? 'Ye' : 'ye') : (ch === 'Е' ? 'E' : 'e');
+        } else {
+          res += map[ch] !== undefined ? map[ch] : ch;
+        }
+      }
+      return res;
+    }
+
+    function latinToCyrillic(text) {
+      if (!text) return '';
+      let s = text
+        .replace(/O['‘’`]/g, 'Ў').replace(/o['‘’`]/g, 'ў')
+        .replace(/G['‘’`]/g, 'Ғ').replace(/g['‘’`]/g, 'ғ')
+        .replace(/Sh/g, 'Ш').replace(/SH/g, 'Ш').replace(/sh/g, 'ш')
+        .replace(/Ch/g, 'Ч').replace(/CH/g, 'Ч').replace(/ch/g, 'ч')
+        .replace(/Ye/g, 'Е').replace(/ye/g, 'е')
+        .replace(/Yo/g, 'Ё').replace(/yo/g, 'ё')
+        .replace(/Yu/g, 'Ю').replace(/yu/g, 'ю')
+        .replace(/Ya/g, 'Я').replace(/ya/g, 'я')
+        .replace(/Ts/g, 'Ц').replace(/ts/g, 'ц');
+
+      const map = {
+        'A':'А','B':'Б','D':'Д','E':'Е','F':'Ф','G':'Г','H':'Ҳ','I':'И','J':'Ж','K':'К',
+        'L':'Л','M':'М','N':'Н','O':'О','P':'П','Q':'Қ','R':'Р','S':'С','T':'Т','U':'У',
+        'V':'В','X':'Х','Y':'Й','Z':'З',"'":'ъ','‘':'ъ','’':'ъ',
+        'a':'а','b':'б','d':'д','e':'е','f':'ф','g':'г','h':'ҳ','i':'и','j':'ж','k':'к',
+        'l':'л','m':'м','n':'н','o':'о','p':'п','q':'қ','r':'р','s':'с','t':'т','u':'у',
+        'v':'в','x':'х','y':'й','z':'з'
+      };
+      let res = '';
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if ((ch === 'E' || ch === 'e') && (i === 0 || !/[A-Za-zА-Яа-яЎўҚқҒғҲҳ]/.test(s[i - 1]))) {
+          res += ch === 'E' ? 'Э' : 'э';
+        } else {
+          res += map[ch] !== undefined ? map[ch] : ch;
+        }
+      }
+      return res;
+    }
+
+    function formatText(text) {
+      const hasCyrillic = /[А-Яа-яЎўҚқҒғҲҳ]/.test(text);
+      if (state.script === 'latin') return hasCyrillic ? cyrillicToLatin(text) : text;
+      return hasCyrillic ? text : latinToCyrillic(text);
+    }
+
+    function toArabicDigits(num) {
+      return String(num).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+
+    function populateSurahs() {
+      const sel = $('surahSelect');
+      sel.innerHTML = '';
+      SURAHS.forEach(([num, name, count]) => {
+        const opt = document.createElement('option');
+        opt.value = num;
+        opt.textContent = `${num}. ${formatText(name)} (${count})`;
+        sel.appendChild(opt);
+      });
+      sel.value = state.surah;
+    }
+
+    async function loadLocalDB() {
+      try {
+        const [arRes, uzRes] = await Promise.all([
+          fetch('./quran-ar.json'),
+          fetch('./quran-uz.json')
+        ]);
+        if (arRes.ok && uzRes.ok) {
+          const arJson = await arRes.json();
+          const uzJson = await uzRes.json();
+          state.localAr = arJson.data ? arJson.data.surahs : arJson.surahs;
+          state.localUz = uzJson.data ? uzJson.data.surahs : uzJson.surahs;
+          $('dbStatus').textContent = 'Oflayn baza ulangan (Internetsiz ishlaydi)';
+          return;
+        }
+      } catch (e) {}
+      $('dbStatus').textContent = 'Onlayn rejim (API orqali)';
+    }
+
+    async function fetchAyahs(surahNum, from, to) {
+      const meta = SURAHS[surahNum - 1];
+      if (!meta) return showError('Bunday sura mavjud emas (1–114).');
+      const maxAyah = meta[2];
+      from = Math.max(1, Math.min(from || 1, maxAyah));
+      to = Math.max(from, Math.min(to || from, maxAyah));
+
+      state.surah = surahNum;
+      state.from = from;
+      state.to = to;
+      $('surahSelect').value = surahNum;
+      $('ayahFrom').value = from;
+      $('ayahTo').value = to;
+      $('quickInput').value = from === to ? `${surahNum}:${from}` : `${surahNum}:${from}-${to}`;
+      $('resultCard').style.display = 'block';
+      $('errorBox').style.display = 'none';
+
+      if (state.localAr && state.localUz) {
+        const arSurah = state.localAr[surahNum - 1].ayahs;
+        const uzSurah = state.localUz[surahNum - 1].ayahs;
+        state.ayahs = [];
+        for (let i = from - 1; i < to; i++) {
+          state.ayahs.push({
+            num: arSurah[i].numberInSurah,
+            ar: arSurah[i].text,
+            uz: uzSurah[i].text
+          });
+        }
+        renderResult();
+        return;
+      }
+
+      $('arabicBox').textContent = 'Yuklanmoqda...';
+      $('uzbekBox').textContent = '';
+      try {
+        const url = `https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,uz.sodik`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json.code !== 200) throw new Error('API xatosi');
+        const arList = json.data[0].ayahs;
+        const uzList = json.data[1].ayahs;
+        state.ayahs = [];
+        for (let i = from - 1; i < to; i++) {
+          state.ayahs.push({
+            num: arList[i].numberInSurah,
+            ar: arList[i].text,
+            uz: uzList[i].text
+          });
+        }
+        renderResult();
+      } catch (err) {
+        showError("Internet aloqasi yo'q yoki oflayn JSON fayllar topilmadi.");
+      }
+    }
+
+    function showError(msg) {
+      $('resultCard').style.display = 'block';
+      $('errorBox').textContent = formatText(msg);
+      $('errorBox').style.display = 'block';
+      $('arabicBox').textContent = '';
+      $('uzbekBox').textContent = '';
+    }
+
+    function renderResult() {
+      const meta = SURAHS[state.surah - 1];
+      const rangeStr = state.from === state.to
+        ? `${state.from}-oyat`
+        : `${state.from}–${state.to}-oyatlar`;
+      $('resTitle').textContent = formatText(`${meta[1]} surasi, ${rangeStr}`);
+      $('resSub').textContent = formatText('Shayx Muhammad Sodiq Muhammad Yusuf tarjimasi');
+
+      $('arabicBox').innerHTML = state.ayahs
+        .map((a) => `${a.ar} <span class="ayah-num">﴿${toArabicDigits(a.num)}﴾</span>`)
+        .join(' ');
+
+      $('uzbekBox').innerHTML = state.ayahs
+        .map((a) => `<span class="ayah-num">${a.num}.</span> ${formatText(a.uz)}`)
+        .join('<br><br>');
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = formatText(msg);
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Nusxalandi!');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Nusxalandi!');
+      }
+    }
+
+    function setScript(script) {
+      state.script = script;
+      localStorage.setItem('quron_script', script);
+      $('btnLatin').classList.toggle('active', script === 'latin');
+      $('btnCyrillic').classList.toggle('active', script === 'cyrillic');
+      populateSurahs();
+      if (state.ayahs.length) renderResult();
+    }
+
+    $('btnQuick').onclick = () => {
+      const val = $('quickInput').value.trim();
+      const m = val.match(/^(\d+)\s*[:.,\s]\s*(\d+)(?:\s*-\s*(\d+))?$/);
+      if (!m) return showError("Format noto'g'ri. Masalan: 2:255 yoki 1:1-7");
+      fetchAyahs(parseInt(m[1]), parseInt(m[2]), m[3] ? parseInt(m[3]) : parseInt(m[2]));
+    };
+    $('quickInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') $('btnQuick').click();
+    });
+    $('btnSelectSearch').onclick = () => {
+      fetchAyahs(parseInt($('surahSelect').value), parseInt($('ayahFrom').value), parseInt($('ayahTo').value));
+    };
+    $('surahSelect').onchange = () => {
+      const max = SURAHS[parseInt($('surahSelect').value) - 1][2];
+      $('ayahFrom').max = max;
+      $('ayahTo').max = max;
+      $('ayahFrom').value = 1;
+      $('ayahTo').value = 1;
+      fetchAyahs(parseInt($('surahSelect').value), 1, 1);
+    };
+    $('btnLatin').onclick = () => setScript('latin');
+    $('btnCyrillic').onclick = () => setScript('cyrillic');
+    $('btnPrev').onclick = () => {
+      if (state.from > 1) fetchAyahs(state.surah, state.from - 1, state.from - 1);
+    };
+    $('btnNext').onclick = () => {
+      const max = SURAHS[state.surah - 1][2];
+      if (state.to < max) fetchAyahs(state.surah, state.to + 1, state.to + 1);
+    };
+
+    $('copyAll').onclick = () => {
+      const ar = state.ayahs.map((a) => `${a.ar} ﴿${toArabicDigits(a.num)}﴾`).join(' ');
+      const uz = state.ayahs.map((a) => `${a.num}. ${formatText(a.uz)}`).join('\n');
+      const ref = `(${$('resTitle').textContent})`;
+      copyText(`${ar}\n\n${uz}\n\n${ref}`);
+    };
+    $('copyAr').onclick = () => {
+      copyText(state.ayahs.map((a) => `${a.ar} ﴿${toArabicDigits(a.num)}﴾`).join(' '));
+    };
+    $('copyUz').onclick = () => {
+      copyText(state.ayahs.map((a) => `${a.num}. ${formatText(a.uz)}`).join('\n'));
+    };
+
+    (async () => {
+      setScript(state.script);
+      await loadLocalDB();
+      fetchAyahs(2, 255, 255);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const box = $('install'), help = $('installHelp');
+      const isApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+      const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      let evt = null;
+      box.hidden = isApp;
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); evt = e; });
+      window.addEventListener('appinstalled', () => { box.hidden = true; });
+      $('btnInstall').onclick = () => {
+        if (evt) { const e = evt; evt = null; e.prompt(); return; }
+        help.hidden = false;
+        help.textContent = (isIOS
+          ? "Sahifani Safari brauzerida oching, Ulashish (Share) tugmasini bosing va «Add to Home Screen» (Bosh ekranga qo'shish) ni tanlang."
+          : "Sahifani Chrome brauzerida oching, yuqoridagi ⋮ menyusini bosing va «Ilovani o'rnatish» yoki «Bosh ekranga qo'shish» ni tanlang.")
+          + " Telegram ichida ochilgan bo'lsa, avval sahifani brauzerda oching. O'rnatgach, ilovani internet borida bir marta oching.";
+      };
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+        navigator.serviceWorker.ready.then(() => { $('installMsg').textContent = 'Tayyor: endi internetsiz ham ochiladi.'; });
+      }
+    })();
+  </script>
+</body>
+</html>
